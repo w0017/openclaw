@@ -17,6 +17,9 @@ if (module.enableCompileCache && !process.env.NODE_DISABLE_COMPILE_CACHE) {
 let _versionFlag = false;
 for (let _i = 2; _i < process.argv.length; _i++) {
   const _a = process.argv[_i];
+  if (_a === "--") {
+    break;
+  } // respect flag terminator
   if (_a === "--version" || _a === "-v" || _a === "-V") {
     _versionFlag = true;
     break;

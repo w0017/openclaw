@@ -70,6 +70,9 @@ export function configureProgramHelp(program: Command, ctx: ProgramContext) {
   let isVersionRequest = false;
   for (let i = 2; i < process.argv.length; i++) {
     const arg = process.argv[i];
+    if (arg === "--") {
+      break;
+    } // respect flag terminator
     if (arg === "--version" || arg === "-v" || arg === "-V") {
       isVersionRequest = true;
       break;
