@@ -23,6 +23,60 @@ Last updated: 2026-01-22
 
 ## Components and flows
 
+```mermaid
+flowchart LR
+  subgraph Channels[Messaging channels]
+    WA[WhatsApp via Baileys]
+    TG[Telegram]
+    DC[Discord]
+    SL[Slack]
+    SG[Signal]
+    IM[iMessage]
+    WC[WebChat]
+    EX[Extension channels]
+  end
+
+  subgraph Clients[Control-plane clients]
+    CLI[CLI]
+    MAC[macOS app]
+    WEB[Web admin UI]
+    AUTO[Automations]
+  end
+
+  subgraph Nodes[Paired nodes]
+    IOS[iOS node]
+    AND[Android node]
+    HD[Headless node]
+  end
+
+  GW[Gateway
+  WebSocket API + pairing + routing]
+  AG[Agent runtime]
+  CH[Canvas host
+  Agent-editable HTML + A2UI]
+
+  WA --> GW
+  TG --> GW
+  DC --> GW
+  SL --> GW
+  SG --> GW
+  IM --> GW
+  WC --> GW
+  EX --> GW
+
+  CLI <-->|WS req/res + events| GW
+  MAC <-->|WS req/res + events| GW
+  WEB <-->|WS req/res + events| GW
+  AUTO <-->|WS req/res + events| GW
+
+  IOS <-->|role:node + caps| GW
+  AND <-->|role:node + caps| GW
+  HD <-->|role:node + caps| GW
+
+  GW <-->|agent requests + streaming events| AG
+  GW <-->|canvas.* commands| CH
+```
+
 ### Gateway (daemon)
 
 - Maintains provider connections.
